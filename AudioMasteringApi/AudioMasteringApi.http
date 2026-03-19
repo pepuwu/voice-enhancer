@@ -1,0 +1,6 @@
+@AudioMasteringApi_HostAddress = http://localhost:0
+
+GET {{AudioMasteringApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
