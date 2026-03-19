@@ -1,0 +1,18 @@
+cat <<EOF > .gitignore
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+dist/
+.env
+
+# .NET
+bin/
+obj/
+
+# temp audio files
+uploads/
+tmp/
+processed/
+EOF
