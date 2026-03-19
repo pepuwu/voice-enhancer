@@ -1,23 +1,28 @@
 import { useEffect, useMemo, useState, type ChangeEvent, type DragEvent } from 'react'
 import './landing.css'
 
-type Preset = 'clean' | 'warm' | 'bright' | 'punchy' | 'loud'
+type Preset =
+  | 'podcast-clean'
+  | 'instagram-voice'
+  | 'warm-narration'
+  | 'crisp-voiceover'
+  | 'broadcast-strong'
 
 // Cambiá el backend aquí si lo necesitás (o usá VITE_BACKEND_BASE_URL en env).
 const BACKEND_BASE_URL =
   import.meta.env.VITE_BACKEND_BASE_URL?.toString() || 'http://127.0.0.1:5005'
 
 const PRESETS: Array<{ label: string; value: Preset }> = [
-  { label: 'Clean', value: 'clean' },
-  { label: 'Warm', value: 'warm' },
-  { label: 'Bright', value: 'bright' },
-  { label: 'Punchy', value: 'punchy' },
-  { label: 'Loud', value: 'loud' },
+  { label: 'Podcast Clean', value: 'podcast-clean' },
+  { label: 'Instagram Voice', value: 'instagram-voice' },
+  { label: 'Warm Narration', value: 'warm-narration' },
+  { label: 'Crisp Voiceover', value: 'crisp-voiceover' },
+  { label: 'Broadcast Strong', value: 'broadcast-strong' },
 ]
 
 function App() {
   const [file, setFile] = useState<File | null>(null)
-  const [preset, setPreset] = useState<Preset>('clean')
+  const [preset, setPreset] = useState<Preset>('podcast-clean')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 

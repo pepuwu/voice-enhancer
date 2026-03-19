@@ -34,7 +34,7 @@ public class MasterController : ControllerBase
             return BadRequest(new
             {
                 message = $"Preset desconocido: '{preset}'.",
-                allowed = "clean, warm, bright, punchy, loud"
+                allowed = "podcast-clean, instagram-voice, warm-narration, crisp-voiceover, broadcast-strong"
             });
 
         var ext = Path.GetExtension(request.File.FileName).ToLowerInvariant();
@@ -102,7 +102,7 @@ public class MasterController : ControllerBase
     public IActionResult Options() => Ok();
 
     private static bool IsSupportedPreset(string preset) =>
-        preset is "clean" or "warm" or "bright" or "punchy" or "loud";
+        preset is "podcast-clean" or "instagram-voice" or "warm-narration" or "crisp-voiceover" or "broadcast-strong";
 
     private static void TryDelete(string path)
     {
